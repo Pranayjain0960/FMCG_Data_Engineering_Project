@@ -35,3 +35,8 @@ Thumbs.db
 # Ignore only large synthetic dataset
 0_data/2_Child_company_SyntheticData/
 
+# Secrets & Local Config (NEVER commit these)
+config/config.yaml
+.env
+*.env
+

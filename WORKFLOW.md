@@ -46,8 +46,8 @@ This document outlines the end-to-end data pipeline workflow for the FMCG projec
 *   **Output**:
     *   `fmcg_dashboard.pdf`: A generated report showing sales trends, top products, and regional performance.
 *   **Tools**:
-    *   **Power BI** is connected to the Databricks Warehouse using the **Server Hostname** and **HTTP Path** via a Personal Access Token (PAT).
-    *   It imports/queries data from the Gold layer (`vw_fact_orders_enriched`) to generate the reports.
+    *   **Databricks Dashboard (Lakeview)** is used to visualize KPIs directly within the Databricks workspace.
+    *   It queries data from the Gold layer (`vw_fact_orders_enriched`) to generate the reports.
 
 ## Pipeline Orchestration
 

@@ -34,7 +34,7 @@ graph LR
     end
 
     subgraph Visualization
-    G[Power BI]
+    G[Databricks Dashboard]
     end
 
     A --> C
@@ -67,7 +67,7 @@ graph LR
 *   **Key Features**: Schema Enforcement, Time Travel, Change Data Feed
 *   **Language**: Python (PySpark), SQL
 *   **Orchestration**: Databricks Workflows
-*   **Dashboarding**: Power BI
+*   **Dashboarding**: Databricks Dashboard (Lakeview)
 
 ## Project Structure
 
@@ -114,15 +114,11 @@ The repository is organized as follows:
         3.  `3_fact_data_processing/*.ipynb` (to load Facts)
         4.  Run the Gold layer queries in `2_dashboarding`.
 
-5.  **Connect Power BI**:
-    *   This project uses Power BI for visualization.
-    *   **Get Connection Details**: In your Databricks Workspace, go to **Compute** -> Select your Cluster -> **Advanced Options** -> **JDBC/ODBC**. Note the **Server Hostname** and **HTTP Path**.
-    *   **Generate Token**: Go to **User Settings** -> **Developer** -> **Access Tokens** and generate a new Personal Access Token.
-    *   **Configure Power BI**:
-        *   Get Data -> Azure Databricks.
-        *   Enter the **Server Hostname** and **HTTP Path**.
-        *   Select "Import" or "Direct Query".
-        *   Authentication: Use "Personal Access Token" and paste your generated token.
+5.  **View the Dashboard**:
+    *   This project uses the **Databricks Dashboard (Lakeview)** for visualization.
+    *   In your Databricks Workspace, go to **SQL** -> **Dashboards**.
+    *   Run the Gold layer query from `2_dashboarding/denormalise_table_query_fmcg.txt` to create the `vw_fact_orders_enriched` view.
+    *   Import or recreate the dashboard using that view as the data source.
 
 
 ## Key Features
