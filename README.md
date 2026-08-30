@@ -2,7 +2,11 @@
 
 ## Overview
 
-Built an end-to-end data engineering solution in the FMCG domain to enable unified analytics for a parent company and an acquired child company with fragmented data sources. Designed and implemented a scalable Lakehouse architecture using Databricks with Bronze, Silver, and Gold layers. Ingested raw data from CSV files into AWS S3 and processed it in Databricks by converting it into optimized Parquet and Delta formats for efficient storage and analytics. Merged Gold-layer datasets to create a consolidated, analytics-ready data foundation. Leveraged Delta Lake features such as schema enforcement, time travel, and change data feed to ensure data reliability, scalability, and support centralized BI reporting.
+Built an end-to-end Data Engineering solution using AWS S3, Databricks, PySpark, SQL, and Delta Lake to integrate sales and operational data from a parent company and an acquired child company into a unified analytics platform.
+
+Designed and implemented a Medallion Architecture (Bronze, Silver, Gold) to ingest, cleanse, transform, and enrich raw datasets into analytics-ready data products. Implemented incremental loading using Delta Lake MERGE operations and leveraged features such as Schema Enforcement, Time Travel, and Change Data Feed (CDF) to improve data reliability and scalability.
+
+The final Gold layer provides a consolidated analytics-ready foundation for dashboarding and business reporting.
 
 ## Project Architecture
 
@@ -63,11 +67,35 @@ graph LR
 
 *   **Cloud Platform**: AWS (S3 for raw storage), Databricks (Compute & Processing)
 *   **Architecture**: Lakehouse (Bronze, Silver, Gold Medallion Architecture)
-*   **Formats**: Parquet, Delta Lake (Optimized storage)
+*   **Storage Formats**: Parquet, Delta Lake
+*   **Delta Lake Features**: Schema Enforcement, Time Travel, Change Data Feed (CDF), MERGE Operations
 *   **Key Features**: Schema Enforcement, Time Travel, Change Data Feed
 *   **Language**: Python (PySpark), SQL
 *   **Orchestration**: Databricks Workflows
 *   **Dashboarding**: Databricks Dashboard (Lakeview)
+
+## Data Quality Checks
+
+Implemented validation and cleansing steps before loading data into curated layers:
+
+- Null value validation on critical business columns.
+- Duplicate record detection and removal.
+- Data type validation and standardization.
+- Schema enforcement using Delta Lake.
+- Business rule-based data cleansing.
+
+These checks help improve data consistency and reporting accuracy.
+
+## Business Problem
+
+Organizations often acquire smaller companies that operate on different systems and data formats. This results in fragmented datasets, inconsistent reporting, and difficulty generating consolidated business insights.
+
+This project addresses that challenge by:
+
+- Integrating data from parent and child companies.
+- Standardizing business entities and reporting structures.
+- Creating a centralized analytics layer for reporting.
+- Delivering analytics-ready datasets through a scalable Lakehouse architecture.
 
 ## Project Structure
 
@@ -97,7 +125,7 @@ The repository is organized as follows:
 
 1.  **Clone the Repository**:
     ```bash
-    git clone https://github.com/yourusername/project-de-fmcg-atlikon.git
+    git clone https://github.com/Pranayjain0960/FMCG_Data_Engineering_Project.git
     ```
 
 2.  **Import to Databricks**:
@@ -121,9 +149,37 @@ The repository is organized as follows:
     *   Import or recreate the dashboard using that view as the data source.
 
 
+## Incremental Processing
+
+Implemented incremental loading using Delta Lake MERGE operations.
+
+### Highlights
+
+- Insert new records without reprocessing historical data.
+- Update existing records using UPSERT logic.
+- Avoid full table reloads.
+- Enabled Change Data Feed (CDF) for efficient change tracking.
+
+### Benefits
+
+- Faster pipeline execution.
+- Reduced compute costs.
+- Improved scalability.
+- Reliable handling of data updates.
+
 ## Key Features
 
 *   **Data Enrichment**: Merges data from disparate sources to create a unified view.
-*   **Incremental Loading**: Handles incremental data updates for Fact tables.
+*   **Incremental Loading**: Implemented Delta Lake MERGE operations for efficient UPSERT-based fact processing.
 *   **Data Quality**: Implements basic data cleaning and validation steps.
 *   **Analytics Ready**: Produces a `vw_fact_orders_enriched` view optimized for BI tools.
+
+## Business Impact
+
+This solution provides:
+
+- Unified analytics across parent and child companies.
+- Centralized reporting and data access.
+- Improved consistency of business reporting.
+- Reduced manual effort required for data consolidation.
+- Analytics-ready datasets for dashboards and BI reporting.
